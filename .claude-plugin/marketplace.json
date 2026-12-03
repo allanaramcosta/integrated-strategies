@@ -1,6 +1,6 @@
 {
   "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
-  "name": "allan-aram-costa",
+  "name": "allanaramcosta",
   "description": "Allan's personal Claude Code plugins.",
   "owner": {
     "name": "Allan Aram Costa"

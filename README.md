@@ -9,6 +9,15 @@ The goal is to have answers for...
 3. Verifiable results, no assumptions, and avoid hallucinations.  
 ...and to continuously refine.
 
+## Install
+
+```
+claude plugin marketplace add allanaramcosta/integrated-strategies
+claude plugin install integrated-strategies@allanaramcosta
+```
+
+To try a local clone instead, pass its folder to `claude plugin marketplace add`.
+
 ## What's inside
 
 | Piece | Kind | What it does |
@@ -24,34 +33,23 @@ The goal is to have answers for...
 | `run-retrospective` | Skill | Finds work you keep repeating across conversations (the current one by default, or ones you name) and says whether each theme should become a skill, rule, memory or hook |
 | `unslop` | Skill | Removes AI tells from writing |
 
-## Conventions
-
-- A command a mod registers starts with `is-`, and its description starts with `Integrated Strategies (IS):`. Claude Code puts the plugin name in front of a plugin's skills (`/integrated-strategies:explain-how`), but not in front of a mod's commands, so the prefix and the label show who owns it.
-- A skill's name is verb–noun in kebab case, so it reads as an instruction: `explain-how`, `check-code-quality`.
-- Every mod pane opens with the same header: the IS logo (`assets/is-lockup-neutral.svg`) centred at the top, then the mod's title in bold, from `ModHeader` in `hooks/mod-frame.tsx`. A mod that makes the person wait shows the Inner Trace loader with its current step in caps under it, from `ModLoader` in the same file. When the wait ends it swaps in the end state (`assets/is-loader-done.svg`, a checkmark drawn in the same diamond) with a caps line such as NOTES READY, holds it for `LOADER_DONE_HOLD_MS` (1.5 s), then hides it and shows the result.
-- A mod's pane title is the mod's name, for example `Commit History Notes` (the hub is `IS MODS`).
-
 ## /integrated-strategies:is-run
 
-IS does nothing to a conversation until you run `/integrated-strategies:is-run`. Installing the plugin only adds one reminder: a band above the prompt. It shows the IS emblem (`assets/is-emblem-trail-neutral.svg`, dark grey in light mode and light grey in dark mode, on surfaces that draw SVG) and says whether IS is running, with ⚠️ while it is not. It stays visible. During a run it also has a **MODS** button that opens the IS mods pane.
-
-Starting a run:
+IS does nothing to a conversation until you run `/integrated-strategies:is-run`. Until then, a band above the prompt says IS is not running. During a run, the band has a **MODS** button that opens the IS mods pane.
 
 ```
 /integrated-strategies:is-run [task]
 ```
 
-- The command adds one hidden note to the conversation holding `rules/devrules.md` and `rules/working-rules.md`.
+- The run loads the developer rules (`rules/devrules.md`) and the working rules (`rules/working-rules.md`) into the conversation. Where they conflict, the developer rules win.
 - With a task after the command (`/integrated-strategies:is-run plan the ticket`), Claude starts on it right away under the rules. Without one, it replies "IS run started" and waits for your next message.
-- Running it again, or reopening a conversation that already holds the note, does not add the rules twice. A task given then is still handed on.
-- When the conversation is compacted during a run, the note is added back after the summary, so the rules stay word for word and the band still shows the run after the conversation restarts.
-- It is a command file (`commands/is-run.md`), so it is listed before the conversation starts and works as the very first message. Only you can start it: Claude cannot invoke it. The mod answers it; if the mod is not loaded, the file's own text asks Claude to read and follow the two rules files.
+- Only you can start a run. Claude cannot invoke the command.
 
-Edit the rules in `rules/devrules.md` and `rules/working-rules.md`. Where they conflict, the developer rules win.
+Edit the two rules files to change how IS works.
 
 ## /is-mods
 
-Opens the "IS MODS" pane: the IS logo and a "Mods" title, then one row per IS mod that has a pane, each with an **Open** button. The band's **MODS** button opens the same pane during a run; `/is-mods` is the fallback when no run is active. A new mod with a pane adds itself to `IS_MODS` in `hooks/commands.ts`.
+Opens the IS mods pane, with an **Open** button for each IS mod that has a pane. During a run, the band's **MODS** button opens the same pane.
 
 ## /is-view-commit-notes
 
@@ -60,22 +58,11 @@ Opens the "IS MODS" pane: the IS logo and a "Mods" title, then one row per IS mo
 /is-view-commit-notes [repo] uncommitted
 ```
 
-- The pane opens with the Integrated Strategies logo (`assets/is-lockup-neutral.svg`), centred and 64 px tall, then a "Commit History Notes" title. The pane itself is titled "Commit History Notes". The logo is dark grey in light mode and light grey in dark mode. Both only show on surfaces that draw SVG.
-- Under the title, the pane names the **Repository**, the **Branch**, and what it is compared **Since** (base branch and commit count).
-- With no repository name, the command uses the session's folder; if that is not a git repository, it reopens the repository you opened last, in this or an earlier conversation. Opened from `/is-mods` with nothing loaded, the pane offers **Load repository**, which does the same.
-- Lists the commits on the branch checked out in that repository, since it split off its base branch (`origin/develop`, `origin/main` or `origin/master`, whichever is closest), newest first, labelled `TICKET · commit · author`.
-- Notes are written for the commit you pick, then kept by commit ID, so each commit is summarised once across all conversations. While they are being written, the Inner Trace loader (`assets/is-loader-trace-inner.svg`) shows centred with the current step under it: READING DIFF while git builds the diff, then WRITING NOTES while the model writes. When the notes are done, the checkmark end state shows with NOTES READY for 1.5 seconds before the notes appear.
-- `uncommitted` summarises staged, unstaged and untracked changes once.
-- Above the notes, a row says which model wrote them ("Written by Opus 5.5"), with a **Model** picker and a **Rewrite** button. The picker saves the plugin's `commitNotesModel` setting (default `claude-opus-5-5`), so the choice applies in every conversation to notes written after it. **Rewrite** writes the selected commit's notes again with the current model and replaces the saved ones. Notes saved before the model was recorded say "Written by an earlier version".
-
-## Install
-
-```
-claude plugin marketplace add allanaramcosta/integrated-strategies
-claude plugin install integrated-strategies@allan-aram-costa
-```
-
-To try a local clone instead, pass its folder to `claude plugin marketplace add`.
+- Lists the commits on the checked-out branch since it split off its base branch (`origin/develop`, `origin/main` or `origin/master`, whichever is closest), newest first, labelled `TICKET · commit · author`.
+- With no repository name, it uses the session's folder, or the repository you opened last if that folder is not a git repository.
+- Pick a commit to get its notes. Notes are saved by commit ID, so each commit is summarised once across all conversations.
+- `uncommitted` summarises staged, unstaged and untracked changes.
+- The **Model** picker sets which model writes the notes (the `commitNotesModel` setting, default `claude-opus-5-5`). **Rewrite** writes the selected commit's notes again with the current model.
 
 ## Credits
 
