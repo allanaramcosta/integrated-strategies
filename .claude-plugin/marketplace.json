@@ -1,0 +1,15 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "allan-aram-costa",
+  "description": "Allan's personal Claude Code plugins.",
+  "owner": {
+    "name": "Allan Aram Costa"
+  },
+  "plugins": [
+    {
+      "name": "integrated-strategies",
+      "source": "./",
+      "description": "Working rules for verified, unslopped output, skills to explain code, draw flow charts backed by code, review pull requests, resolve review comments, check code quality and run retrospectives, and commit notes on demand."
+    }
+  ]
+}

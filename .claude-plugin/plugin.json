@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
+  "name": "integrated-strategies",
+  "displayName": "Integrated Strategies",
+  "description": "IS helps you understand, read, and write solutions you can verify.",
+  "version": "1.0.0",
+  "author": {
+    "name": "Allan Aram Costa"
+  },
+  "keywords": [
+    "integrated strategies",
+    "integrated-strategies",
+    "workflow",
+    "principles",
+    "agent-style",
+    "subagents",
+    "unslop",
+    "commit-notes"
+  ],
+  "types": "./types/index.d.ts",
+  "userConfig": {
+    "commitNotesModel": {
+      "type": "string",
+      "title": "Commit notes model",
+      "description": "Model that writes the notes for a commit in /is-view-commit-notes",
+      "default": "claude-opus-5-5",
+      "options": ["claude-opus-5-5", "claude-sonnet-5-5", "claude-haiku-5-5"]
+    }
+  }
+}
