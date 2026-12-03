@@ -1,0 +1,6 @@
+export const DEV_RULES_FILE = 'rules/devrules.md'
+export const WORKING_RULES_FILE = 'rules/working-rules.md'
+export const EMBLEM_FILE = 'assets/is-emblem-trail-neutral.svg'
+export const LOCKUP_FILE = 'assets/is-lockup-neutral.svg'
+export const LOADER_FILE = 'assets/is-loader-trace-inner.svg'
+export const LOADER_DONE_FILE = 'assets/is-loader-done.svg'

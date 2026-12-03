@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-22 -22 144 144" width="512" height="512" role="img" aria-label="Done">
+  <style>
+    .rest { opacity: 0; animation: rest 0.15s steps(1, end) backwards; }
+    @keyframes rest { from { opacity: 0.3; } }
+    .check { opacity: 0; stroke-dasharray: 1 1; animation: draw 0.45s cubic-bezier(0.5, 0, 0.2, 1) 0.15s forwards; }
+    @keyframes draw { from { opacity: 1; stroke-dashoffset: 1; } to { opacity: 1; stroke-dashoffset: 0; } }
+    .ink { fill: #444441; }
+    .ink-stroke { stroke: #444441; }
+    @media (prefers-color-scheme: dark) { .ink { fill: #D3D1C7; } .ink-stroke { stroke: #D3D1C7; } }
+    @media (prefers-reduced-motion: reduce) {
+      .rest { animation: none; }
+      .check { animation: none; opacity: 1; }
+    }
+  </style>
+  <g transform="rotate(45 50 50)" class="ink">
+    <path fill-rule="evenodd" d="M0 0H100V100H0Z M15.2 15.2V84.8H84.8V15.2Z" />
+    <rect x="21.2" y="21.2" width="15.2" height="15.2" class="rest" />
+    <rect x="42.4" y="21.2" width="15.2" height="15.2" class="rest" />
+    <rect x="21.2" y="42.4" width="15.2" height="15.2" class="rest" />
+    <rect x="42.4" y="42.4" width="15.2" height="15.2" class="rest" />
+    <rect x="21.2" y="63.6" width="15.2" height="15.2" class="rest" />
+    <path class="check ink-stroke" d="M50 71.2 L71.2 71.2 L71.2 50 L71.2 28.8" fill="none" stroke-width="15.2" stroke-linecap="square" stroke-linejoin="miter" pathLength="1" />
+  </g>
+</svg>

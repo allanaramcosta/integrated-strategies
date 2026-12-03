@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-22 -22 144 144" width="512" height="512" role="img" aria-label="Loading">
+  <style>
+    .c { animation: 1.6s steps(1, end) infinite; }
+    .k0 { animation-name: k0; }
+    @keyframes k0 {
+      0% { opacity: 1; }
+      12.5% { opacity: 0.55; }
+      25% { opacity: 0.3; }
+      37.5% { opacity: 0; }
+      100% { opacity: 0; }
+    }
+    .k1 { animation-name: k1; }
+    @keyframes k1 {
+      0% { opacity: 0; }
+      12.5% { opacity: 1; }
+      25% { opacity: 0.55; }
+      37.5% { opacity: 0.3; }
+      50% { opacity: 0; }
+      100% { opacity: 0; }
+    }
+    .k2 { animation-name: k2; }
+    @keyframes k2 {
+      0% { opacity: 0; }
+      25% { opacity: 1; }
+      37.5% { opacity: 0.55; }
+      50% { opacity: 0.3; }
+      62.5% { opacity: 0; }
+      100% { opacity: 0; }
+    }
+    .k3 { animation-name: k3; }
+    @keyframes k3 {
+      0% { opacity: 0.55; }
+      12.5% { opacity: 0.3; }
+      25% { opacity: 0; }
+      87.5% { opacity: 1; }
+      100% { opacity: 1; }
+    }
+    .k4 { animation-name: k4; }
+    @keyframes k4 {
+      0% { opacity: 0; }
+      37.5% { opacity: 1; }
+      50% { opacity: 0.55; }
+      62.5% { opacity: 0.3; }
+      75% { opacity: 0; }
+      100% { opacity: 0; }
+    }
+    .k5 { animation-name: k5; }
+    @keyframes k5 {
+      0% { opacity: 0.3; }
+      12.5% { opacity: 0; }
+      75% { opacity: 1; }
+      87.5% { opacity: 0.55; }
+      100% { opacity: 0.55; }
+    }
+    .k6 { animation-name: k6; }
+    @keyframes k6 {
+      0% { opacity: 0; }
+      62.5% { opacity: 1; }
+      75% { opacity: 0.55; }
+      87.5% { opacity: 0.3; }
+      100% { opacity: 0.3; }
+    }
+    .k7 { animation-name: k7; }
+    @keyframes k7 {
+      0% { opacity: 0; }
+      50% { opacity: 1; }
+      62.5% { opacity: 0.55; }
+      75% { opacity: 0.3; }
+      87.5% { opacity: 0; }
+      100% { opacity: 0; }
+    }
+    .head { animation: head 1.6s cubic-bezier(0.7, 0, 0.3, 1) infinite; transform: translate(28.8px, 28.8px); }
+    @keyframes head {
+      0% { transform: translate(28.8px, 28.8px); }
+      25% { transform: translate(71.2px, 28.8px); }
+      50% { transform: translate(71.2px, 71.2px); }
+      75% { transform: translate(28.8px, 71.2px); }
+      100% { transform: translate(28.8px, 28.8px); }
+    }
+    .ink { fill: #444441; }
+    @media (prefers-color-scheme: dark) { .ink { fill: #D3D1C7; } }
+    @media (prefers-reduced-motion: reduce) {
+      .c, .head, .spin { animation: none !important; }
+      .head { display: none; }
+    }
+  </style>
+  <g transform="rotate(45 50 50)" class="ink">
+    <path fill-rule="evenodd" d="M0 0H100V100H0Z M15.2 15.2V84.8H84.8V15.2Z" />
+    <rect x="21.2" y="21.2" width="15.2" height="15.2" class="c k0" />
+    <rect x="42.4" y="21.2" width="15.2" height="15.2" class="c k1" />
+    <rect x="63.6" y="21.2" width="15.2" height="15.2" class="c k2" />
+    <rect x="21.2" y="42.4" width="15.2" height="15.2" class="c k3" />
+    <rect x="63.6" y="42.4" width="15.2" height="15.2" class="c k4" />
+    <rect x="21.2" y="63.6" width="15.2" height="15.2" class="c k5" />
+    <rect x="42.4" y="63.6" width="15.2" height="15.2" class="c k6" />
+    <rect x="63.6" y="63.6" width="15.2" height="15.2" class="c k7" />
+    <g class="head">
+      <rect x="-7.6" y="-7.6" width="15.2" height="15.2" />
+    </g>
+  </g>
+</svg>
